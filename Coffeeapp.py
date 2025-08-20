@@ -1,5 +1,3 @@
-
-
 class Coffee:
     # initialize the coffee and price
     def __init__(self, name, price):
@@ -43,43 +41,43 @@ class Order:
         else:
             print("Order cancelled. You can continue adding items.")
 
-# display menu and handle user input
-                
-    def main():
-        menu = [
-            Coffee("Espresso", 2.50),
-            Coffee("Latte", 3.00),
-            Coffee("Cappuccino", 3.50),
-            Coffee("Americano", 2.00),
-            Coffee("Mocha", 3.75),
-            Coffee("Flat White", 3.25)        
-        ]
-    
-        Order = Order()
-    
-        # User interaction loop
-        while True:
-            print("\nCoffee Menu:")
-            for i, coffee in enumerate(menu, 1):
-                print(f"{i}. {coffee.name} - ${coffee.price:.2f}")
-            print("7. View Order")
-            print("8. Checkout")
-            print("9. Exit")
-    
-            choice = input("Please select an option (1-6, 7-9): ")
-    
-            if choice in [str(i) for i in range(1, 7)]:
-                selected_coffee = menu[int(choice) - 1]
-                order.add_item(selected_coffee)
-            elif choice == '7':
-                order.show_order()
-            elif choice == '8':
-                order.checkout()
-            elif choice == '9':
-                print("Thank you for using the Coffee App!")
-                break
-            else:
-                print("Invalid choice. Please try again.")
-    
-    if __name__ == "__main__":
-        main()
+# main function (outside of any class)
+def main():
+    menu = [
+        Coffee("Espresso", 2.50),
+        Coffee("Latte", 3.00),
+        Coffee("Cappuccino", 3.50),
+        Coffee("Americano", 2.00),
+        Coffee("Mocha", 3.75),
+        Coffee("Flat White", 3.25)        
+    ]
+
+    order = Order()
+
+    # User interaction loop
+    while True:
+        print("\nCoffee Menu:")
+        for i, coffee in enumerate(menu, 1):
+            print(f"{i}. {coffee.name} - ${coffee.price:.2f}")
+        print("7. View Order")
+        print("8. Checkout")
+        print("9. Exit")
+
+        choice = input("Please select an option (1-6, 7-9): ")
+
+        if choice in [str(i) for i in range(1, 6)]:
+            selected_coffee = menu[int(choice) - 1]
+            order.add_item(selected_coffee)
+        elif choice == '7':
+            order.show_order()
+        elif choice == '8':
+            order.checkout()
+        elif choice == '9':
+            print("Thank you for using the Coffee App!")
+            break
+        else:
+            print("Invalid choice. Please try again.")
+
+# entry point
+if __name__ == "__main__":
+    main()
